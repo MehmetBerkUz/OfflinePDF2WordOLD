@@ -1,4 +1,4 @@
-sssssssname: Build OfflinePDF2Word Windows Package
+name: Build OfflinePDF2Word Windows Package
 
 on:
   push:
