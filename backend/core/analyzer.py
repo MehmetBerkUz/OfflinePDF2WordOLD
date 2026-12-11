@@ -318,13 +318,17 @@ def analyze_page(page: fitz.Page, page_index: int) -> PageAnalysis:
     )
 
 
-def open_pdf_safely(pdf_path: Path, password: Optional[str] = None) -> fitz.Document:
-    """PDF belgesini açar ve şifreleme durumunu güvenli biçimde doğrular."""
+def _open_pdf_safely(
+    pdf_path: Path,
+    password: Optional[str] = None,
+) -> Tuple[fitz.Document, bool]:
+    """PDF belgesini açar; şifreleme durumunu doğrulamadan önce yakalar."""
     try:
         doc = fitz.open(str(pdf_path))
     except Exception as exc:
         raise PDFCorruptedError(f"PDF dosyası açılamadı veya bozuk: {exc}") from exc
 
+    is_encrypted = bool(doc.is_encrypted)
     if doc.needs_pass:
         if not password:
             doc.close()
@@ -338,14 +342,19 @@ def open_pdf_safely(pdf_path: Path, password: Optional[str] = None) -> fitz.Docu
         doc.close()
         raise PDFCorruptedError("PDF dosyası hiç sayfa içermiyor.")
 
+    return doc, is_encrypted
+
+
+def open_pdf_safely(pdf_path: Path, password: Optional[str] = None) -> fitz.Document:
+    """PDF belgesini açar ve şifreleme durumunu güvenli biçimde doğrular."""
+    doc, _ = _open_pdf_safely(pdf_path, password=password)
     return doc
 
 
 def analyze_pdf(pdf_path: Path, password: Optional[str] = None) -> DocumentAnalysis:
     """Bir PDF belgesinin tüm sayfalarını analiz eder ve önerilen dönüştürme modunu döner."""
-    doc = open_pdf_safely(pdf_path, password=password)
+    doc, is_encrypted = _open_pdf_safely(pdf_path, password=password)
     try:
-        is_encrypted = bool(doc.is_encrypted)
         pages: List[PageAnalysis] = []
         scanned_pages: List[int] = []
         broken_pages: List[int] = []
