@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF'ten Word'e Dönüştürücü — %100 Çevrimdışı Yerel Araç</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="#E5322D"/>
+            <path d="M8 10h6.5a3.5 3.5 0 0 1 0 7H11v5H8V10zm3 2.5v2h3.2a1 1 0 0 0 0-2H11z" fill="#FFFFFF"/>
+            <path d="M18.5 14.5h5.5M21.5 11.5l3 3-3 3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PDF'ten Word'e</span>
+          <span class="brand-sub">Yerel OOXML (.docx) Dönüştürücü</span>
+        </div>
+      </div>
+
+      <div class="privacy-badge" title="Hiçbir dosya internet üzerinden dış sunucuya gönderilmez.">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M10 2.2 4 4.8v4.7c0 3.9 2.6 7.4 6 8.3 3.4-.9 6-4.4 6-8.3V4.8L10 2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M7.5 10.2 9.3 12l3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>%100 Çevrimdışı • Yalnızca Bu Bilgisayarda</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <section id="viewUpload" class="view-section active">
+      <div class="hero-header">
+        <h1>PDF'ten Word'e Çevirme</h1>
+        <p>
+          Dijital veya taranmış PDF belgelerinizi sayfa düzeni, tablolar, çoklu sütunlar ve görseller korunarak
+          düzenlenebilir <strong>.docx</strong> dosyalarına dönüştürün.
+        </p>
+      </div>
+
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="PDF dosyalarını buraya sürükleyin veya seçmek için tıklayın">
+        <input id="fileInput" type="file" accept=".pdf,application/pdf" multiple hidden />
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="60" height="60" fill="none">
+            <rect x="12" y="8" width="40" height="48" rx="6" fill="#FEE2E2" stroke="#E5322D" stroke-width="2.2"/>
+            <path d="M24 34l8-8 8 8M32 26v18" stroke="#E5322D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 18h20" stroke="#F87171" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <button id="btnSelectFiles" type="button" class="btn btn-primary btn-lg">
+          PDF Dosyalarını Seç
+        </button>
+        <p class="drop-hint">veya PDF dosyalarını doğrudan bu alana sürükleyip bırakın</p>
+        <p class="drop-meta">Çoklu PDF yükleme desteklenir • Dosya başına en fazla <span id="maxSizeLabel">200</span> MB</p>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M3 10h18M9 4v16M15 4v16" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>Birleştirilmiş Hücreli Tablolar</span>
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M4 6h7M4 10h7M4 14h7M4 18h7M13 6h7M13 10h7M13 14h7M13 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Çoklu Sütun &amp; Akışkan Paragraf</span>
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20l-3.8-3.8M8.5 11h5M11 8.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Türkçe Çevrimdışı OCR</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewWorkspace" class="view-section">
+      <div class="workspace-grid">
+        <div class="queue-panel">
+          <div class="queue-header">
+            <div>
+              <h2>Seçili PDF Belgeleri (<span id="queueCount">0</span>)</h2>
+              <p id="queueMetaText" class="muted-text">Ön analiz tamamlandı.</p>
+            </div>
+            <div class="queue-actions">
+              <button id="btnAddMore" type="button" class="btn btn-secondary">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                PDF Ekle
+              </button>
+              <button id="btnResetQueue" type="button" class="btn btn-ghost">Tümünü Temizle</button>
+            </div>
+          </div>
+
+          <div id="fileGrid" class="file-grid"></div>
+        </div>
+
+        <aside class="settings-panel">
+          <div class="settings-header">
+            <h2>Dönüştürme Ayarları</h2>
+          </div>
+
+          <div class="settings-body">
+            <div id="preAnalysisAlert" class="alert-box alert-warning hidden">
+              <div class="alert-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                  <path d="M10 2.5L2.2 16.5h15.6L10 2.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M10 8v4M10 14.3h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div id="preAnalysisAlertText" class="alert-content"></div>
+            </div>
+
+            <div id="tesseractNotice" class="alert-box alert-info hidden">
+              <div class="alert-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                  <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M10 9v4.5M10 6.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div id="tesseractNoticeText" class="alert-content"></div>
+            </div>
+
+            <div class="setting-group">
+              <label class="group-label">Dönüştürme Modu</label>
+
+              <label class="radio-card" data-mode-card="no_ocr">
+                <input type="radio" name="conversionMode" value="no_ocr" />
+                <div class="radio-card-body">
+                  <div class="radio-title">OCR Yok — Yalnızca Dijital Metin</div>
+                  <div class="radio-desc">Metin katmanı temiz olan dijital PDF'ler için en hızlı dönüşüm.</div>
+                </div>
+              </label>
+
+              <label id="cardTesseract" class="radio-card" data-mode-card="local_ocr_accurate">
+                <input id="radioTesseract" type="radio" name="conversionMode" value="local_ocr_accurate" />
+                <div class="radio-card-body">
+                  <div class="radio-title">
+                    Yerel OCR — Yüksek Doğruluk
+                    <span class="tag-engine">Tesseract</span>
+                  </div>
+                  <div class="radio-desc">Taranmış, resimli ve Türkçe resmi/hukuki belgeler için yüksek karakter doğruluğu.</div>
+                </div>
+              </label>
+
+              <label id="cardRapidOCR" class="radio-card" data-mode-card="local_ocr_fast">
+                <input id="radioRapidOCR" type="radio" name="conversionMode" value="local_ocr_fast" />
+                <div class="radio-card-body">
+                  <div class="radio-title">
+                    Yerel OCR — Hızlı
+                    <span class="tag-engine">ONNX</span>
+                  </div>
+                  <div class="radio-desc">Harici kurulum gerektirmeyen gömülü ONNX motoru ile hızlı yerel tanıma.</div>
+                </div>
+              </label>
+            </div>
+
+            <div id="ocrLangGroup" class="setting-group">
+              <label for="ocrLangSelect" class="group-label">OCR Belge Dili</label>
+              <select id="ocrLangSelect" class="select-input">
+                <option value="tur+eng" selected>Türkçe + İngilizce (Önerilen)</option>
+                <option value="tur">Yalnızca Türkçe</option>
+                <option value="eng">Yalnızca İngilizce</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label class="group-label">Word Düzen Modu</label>
+              <div class="segmented-control" role="radiogroup" aria-label="Word düzen modu">
+                <label class="seg-option">
+                  <input type="radio" name="flowMode" value="flowing" checked />
+                  <span>
+                    <strong>Akışkan / Düzenlenebilir</strong>
+                    <small>Gerçek paragraf, liste ve Word tabloları</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="flowMode" value="exact" />
+                  <span>
+                    <strong>Birebir Görünüm</strong>
+                    <small>Konumsal yerleşime öncelik verir</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-footer">
+            <button id="btnConvert" type="button" class="btn btn-primary btn-block btn-lg">
+              Word'e (.docx) Dönüştür
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="viewProcessing" class="view-section">
+      <div class="center-card">
+        <div class="spinner-ring" aria-hidden="true"></div>
+        <h2>PDF Belgeleri Word'e Dönüştürülüyor</h2>
+        <p id="procFileLabel" class="proc-file-label">Başlatılıyor...</p>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="progress-meta">
+          <span id="procStageMessage">Belge analiz ediliyor...</span>
+          <strong id="procPercent">0%</strong>
+        </div>
+
+        <div class="proc-actions">
+          <button id="btnCancel" type="button" class="btn btn-secondary">
+            Dönüştürmeyi İptal Et
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewDownload" class="view-section">
+      <div class="center-card download-card">
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="52" height="52" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#DCFCE7"/>
+            <path d="M15 24.5l6.2 6.2L33.5 18" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h2>Dönüştürme Başarıyla Tamamlandı!</h2>
+        <p id="downloadSubtitle" class="muted-text">Düzenlenebilir Word belgeniz indirilmeye hazır.</p>
+
+        <div class="download-primary-action">
+          <a id="btnDownloadFile" href="#" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 20 20" width="19" height="19" fill="none" aria-hidden="true">
+              <path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="btnDownloadLabel">Word Dosyasını İndir (.docx)</span>
+          </a>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-box">
+            <span class="stat-value" id="statTotalPages">0</span>
+            <span class="stat-label">Toplam Sayfa</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statDigitalOcr">0 / 0</span>
+            <span class="stat-label">Dijital / OCR Sayfa</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statTablesFigures">0 / 0</span>
+            <span class="stat-label">Tablo / Görsel</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statElapsed">0 sn</span>
+            <span class="stat-label">Geçen Süre</span>
+          </div>
+        </div>
+
+        <div id="resultMetaDetails" class="result-meta-line"></div>
+        <div id="resultWarnings" class="alert-box alert-warning hidden"></div>
+
+        <div class="download-secondary-actions">
+          <button id="btnCleanTempNow" type="button" class="btn btn-danger-outline">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M4.5 6h11M7.5 6V4.5h5V6M6.5 6l.7 10h5.6l.7-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Geçici Dosyaları Şimdi Temizle
+          </button>
+          <button id="btnStartNew" type="button" class="btn btn-secondary">
+            Yeni Dönüştürme Başlat
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="passwordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 id="pwModalTitle">Şifreli PDF Parolası Gerekli</h3>
+      </div>
+
+      <p class="modal-desc">
+        <strong id="pwFilename">belge.pdf</strong> dosyası parola ile korunuyor. Devam etmek için PDF parolasını girin.
+      </p>
+
+      <form id="passwordForm">
+        <div class="password-input-wrap">
+          <input
+            id="pdfPasswordInput"
+            type="password"
+            class="text-input"
+            placeholder="PDF parolasını girin..."
+            autocomplete="off"
+            required
+          />
+          <button id="btnTogglePwVis" type="button" class="pw-toggle-btn" title="Parolayı göster/gizle" aria-label="Parolayı göster veya gizle">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+              <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </button>
+        </div>
+
+        <p id="pwErrorText" class="error-text hidden"></p>
+
+        <div class="modal-actions">
+          <button id="btnCancelPassword" type="button" class="btn btn-ghost">Dosyayı Kaldır</button>
+          <button id="btnSubmitPassword" type="submit" class="btn btn-primary">Kilidi Aç</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

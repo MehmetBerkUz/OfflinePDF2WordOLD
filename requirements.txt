@@ -1,0 +1,27 @@
+# Web Sunucusu ve API
+fastapi==0.115.0
+uvicorn==0.30.6
+pydantic==2.9.2
+python-multipart==0.0.12
+
+# PDF Analizi ve Dijital Dönüştürme
+PyMuPDF==1.24.10
+pdf2docx==0.5.8
+
+# Görüntü İşleme ve Yerel Tablo Algılama (NumPy 1.26.x Windows uyumluluğu için sabitlenmiştir)
+numpy==1.26.4
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+img2table==1.2.11
+
+# Çift Seçenekli Yerel OCR Motorları
+pytesseract==0.3.13
+onnxruntime==1.19.2
+rapidocr-onnxruntime==1.3.24
+
+# OOXML (.docx) Derleme ve XML Manipülasyonu
+python-docx==1.1.2
+lxml==5.3.0
+
+# Windows Masaüstü Sistem Tepsisi
+pystray==0.19.5
